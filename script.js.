@@ -217,3 +217,36 @@ document.querySelectorAll(
 });
 
 console.log("AI Affiliate Studio initialized successfully!");
+// FIX: MAKE ALL TOOL CARDS CLICKABLE
+
+document.addEventListener("click", function(event) {
+
+  const button = event.target.closest("[data-tool]");
+
+  if (!button) return;
+
+  const target = button.getAttribute("data-tool");
+  const selectedSection = document.getElementById(target);
+
+  if (!selectedSection) return;
+
+  document.querySelectorAll(".tool-section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  selectedSection.classList.add("active");
+
+  document.querySelectorAll("[data-tool]").forEach(item => {
+    item.classList.toggle(
+      "active",
+      item.getAttribute("data-tool") === target
+    );
+  });
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+});
+
