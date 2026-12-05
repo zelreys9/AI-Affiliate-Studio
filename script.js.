@@ -1,0 +1,219 @@
+
+// ===================================
+// AI AFFILIATE STUDIO
+// Main JavaScript
+// ===================================
+
+// 1. SIDEBAR NAVIGATION
+
+const navButtons = document.querySelectorAll("[data-tool]");
+const sections = document.querySelectorAll(".tool-section");
+const sidebar = document.querySelector(".sidebar");
+
+navButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.tool;
+
+    sections.forEach(section => {
+      section.classList.toggle(
+        "active",
+        section.id === target
+      );
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(nav => {
+      nav.classList.toggle(
+        "active",
+        nav.dataset.tool === target
+      );
+    });
+
+    sidebar.classList.remove("open");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+});
+
+
+// 2. MOBILE MENU
+
+const menuToggle = document.getElementById("menuToggle");
+
+if (menuToggle) {
+  menuToggle.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+  });
+}
+
+
+// 3. IMAGE UPLOAD PREVIEW
+
+function setupImagePreview(inputId, previewId) {
+  const input = document.getElementById(inputId);
+  const preview = document.getElementById(previewId);
+
+  if (!input || !preview) return;
+
+  input.addEventListener("change", () => {
+    const file = input.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please upload an image file.");
+      input.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = event => {
+      preview.src = event.target.result;
+      preview.style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+  });
+}
+
+setupImagePreview("modelImage", "modelPreview");
+setupImagePreview("outfitImage", "outfitPreview");
+
+
+// 4. AUTOMATIC FASHION PROMPT BUILDER
+
+const fashionButton = document.getElementById("fashionGenerate");
+const fashionMessage = document.getElementById("fashionMessage");
+
+if (fashionButton) {
+  fashionButton.addEventListener("click", () => {
+
+    const model = document.getElementById("modelImage");
+    const outfit = document.getElementById("outfitImage");
+
+    if (!model.files.length || !outfit.files.length) {
+      fashionMessage.textContent =
+        "Please upload both model and outfit reference images.";
+      return;
+    }
+
+    const settings = document.querySelectorAll(
+      "#fashion select"
+    );
+
+    const values = Array.from(settings).map(select =>
+      select.value
+    );
+
+    const labels = [
+      "Gender",
+      "Face Mode",
+      "Body Framing",
+      "Pose",
+      "Camera Angle",
+      "Fashion Style",
+      "Background",
+      "Lighting",
+      "Aspect Ratio",
+      "Quality"
+    ];
+
+    let prompt =
+      "Create a realistic AI fashion affiliate image using the uploaded references.\n\n";
+
+    prompt += "MODEL REFERENCE: Use the uploaded model image.\n";
+    prompt += "OUTFIT REFERENCE: Reproduce the uploaded clothing and accessories as accurately as possible.\n\n";
+
+    labels.forEach((label, index) => {
+      prompt += label + ": " + values[index] + "\n";
+    });
+
+    prompt +=
+      "\nPreserve the original model identity when requested. " +
+      "Keep realistic body proportions, natural skin texture, " +
+      "accurate clothing details, and professional fashion photography quality.";
+
+    showPrompt(prompt, fashionMessage);
+  });
+}
+
+
+// 5. DISPLAY GENERATED PROMPT
+
+function showPrompt(prompt, messageElement) {
+
+  let output = document.getElementById("generatedPrompt");
+
+  if (!output) {
+    output = document.createElement("div");
+    output.id = "generatedPrompt";
+    output.className = "panel";
+
+    messageElement.parentNode.insertAdjacentElement(
+      "afterend",
+      output
+    );
+  }
+
+  output.innerHTML = "";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Your Automatic Prompt";
+
+  const textArea = document.createElement("textarea");
+  textArea.value = prompt;
+  textArea.readOnly = true;
+  textArea.style.width = "100%";
+  textArea.style.minHeight = "180px";
+  textArea.style.padding = "14px";
+  textArea.style.background = "#101427";
+  textArea.style.color = "#ffffff";
+  textArea.style.border = "1px solid #363955";
+  textArea.style.borderRadius = "10px";
+  textArea.style.marginBottom = "14px";
+
+  const copyButton = document.createElement("button");
+  copyButton.className = "generate-btn";
+  copyButton.textContent = "Copy Automatic Prompt";
+
+  copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(prompt);
+      copyButton.textContent = "Copied Successfully!";
+    } catch (error) {
+      textArea.select();
+      document.execCommand("copy");
+      copyButton.textContent = "Copied!";
+    }
+  });
+
+  output.appendChild(heading);
+  output.appendChild(textArea);
+  output.appendChild(copyButton);
+
+  messageElement.textContent =
+    "Your prompt is ready! You can copy it below.";
+
+  output.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+
+// 6. BASIC NOTIFICATION FOR OTHER GENERATE BUTTONS
+
+document.querySelectorAll(
+  "#product .generate-btn, #ugc .generate-btn"
+).forEach(button => {
+  button.addEventListener("click", () => {
+    alert(
+      "Your selections are ready. Product image generation will be connected in a future step."
+    );
+  });
+});
+
+console.log("AI Affiliate Studio initialized successfully!");
