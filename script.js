@@ -190,7 +190,25 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  console.log("AI Affiliate Studio is ready!");
+  console.log("AI Affiliate Studio is ready!"); 
+  
+  // UGC CREATOR THEME SWITCHER
+  const themeSelector = document.getElementById("themeSelector");
+  const ugcSection = document.getElementById("ugc");
+
+  if (themeSelector && ugcSection) {
+    const savedTheme = localStorage.getItem("ugcStudioTheme") || "purple";
+
+    ugcSection.setAttribute("data-theme", savedTheme);
+    themeSelector.value = savedTheme;
+
+    themeSelector.addEventListener("change", function () {
+      const selectedTheme = this.value;
+
+      ugcSection.setAttribute("data-theme", selectedTheme);
+      localStorage.setItem("ugcStudioTheme", selectedTheme);
+    });
+  }
 // ==========================================
 // PRODUCT PHOTOGRAPHY GENERATOR
 // ==========================================
@@ -332,21 +350,3 @@ while preserving the original product identity and appearance.
   
 
 });
-// UGC CREATOR THEME SWITCHER
-const themeSelector = document.getElementById("themeSelector");
-const ugcSection = document.getElementById("ugc");
-
-if (themeSelector && ugcSection) {
-  const savedTheme =
-    localStorage.getItem("ugcStudioTheme") || "purple";
-
-  ugcSection.setAttribute("data-theme", savedTheme);
-  themeSelector.value = savedTheme;
-
-  themeSelector.addEventListener("change", function () {
-    const selectedTheme = this.value;
-
-    ugcSection.setAttribute("data-theme", selectedTheme);
-    localStorage.setItem("ugcStudioTheme", selectedTheme);
-  });
-}
