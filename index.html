@@ -1,680 +1,362 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b18">
   <title>AI Affiliate Studio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="app">
+  <div class="app">
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-icon">✦</div>
-      <div>
-        <h2>AI Affiliate</h2>
-        <span>STUDIO</span>
-      </div>
-    </div>
-
-    <p class="nav-label">WORKSPACE</p>
-
-    <button class="nav-btn active" data-tool="dashboard">⌂ Dashboard</button>
-    <button class="nav-btn" data-tool="fashion">✧ Fashion Try-On</button>
-    <button class="nav-btn" data-tool="product">▧ Product Photography</button>
-    <button class="nav-btn" data-tool="ugc">▶ UGC Creator</button>
-
-    <div class="sidebar-footer">
-      <span>AI AFFILIATE STUDIO</span>
-      <small>Creative tools in one place</small>
-    </div>
-  </aside>
-
-  <!-- MAIN CONTENT -->
-  <main class="main-content">
-
-    <header class="topbar">
-      <button id="menuToggle" class="menu-toggle">☰</button>
-      <div>
-        <span class="top-label">CREATIVE WORKSPACE</span>
-        <h2>AI Affiliate Studio</h2>
-      </div>
-      <div class="top-status">● Ready</div>
-    </header>
-
-    <!-- DASHBOARD -->
-    <section id="dashboard" class="tool-section active">
-      <div class="hero">
-        <span class="eyebrow">YOUR ALL-IN-ONE CREATIVE TOOL</span>
-        <h1>Create better<br><span>affiliate content.</span></h1>
-        <p>Generate customized AI prompts for fashion, product photography, and UGC videos.</p>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <div>
+          <h2>AI Studio</h2>
+          <small>Affiliate Creator</small>
+        </div>
       </div>
 
-      <div class="dashboard-grid">
+      <p class="menu-label">WORKSPACE</p>
 
-        <button class="dashboard-card" data-tool="fashion">
-          <div class="card-icon">✧</div>
-          <h3>Fashion Try-On</h3>
-          <p>Change outfits while preserving your model's identity.</p>
-          <span>Open Tool →</span>
-        </button>
+      <nav>
+        <button class="nav-btn active" data-tool="dashboard">⌂ Dashboard</button>
+        <button class="nav-btn" data-tool="fashion">✧ Fashion Try-On</button>
+        <button class="nav-btn" data-tool="product">▣ Product Photography</button>
+        <button class="nav-btn" data-tool="ugc">♡ UGC Creator</button>
+        <button class="nav-btn" data-tool="video">▷ Video Prompt Studio</button>
+        <button class="nav-btn" data-tool="caption">✎ Caption & Script</button>
+        <button class="nav-btn" data-tool="creations">▤ My Creations</button>
+      </nav>
 
-        <button class="dashboard-card" data-tool="product">
-          <div class="card-icon">▧</div>
-          <h3>Product Photography</h3>
-          <p>Create professional product photography prompts.</p>
-          <span>Open Tool →</span>
-        </button>
-
-        <button class="dashboard-card" data-tool="ugc">
-          <div class="card-icon">▶</div>
-          <h3>UGC Creator</h3>
-          <p>Create engaging product video prompts with different movements.</p>
-          <span>Open Tool →</span>
-        </button>
-
+      <div class="sidebar-bottom">
+        <small>MY PERSONAL AI STUDIO</small>
+        <p>Version 1.0</p>
       </div>
-    </section>
+    </aside>
 
+    <!-- MAIN CONTENT -->
+    <main class="main">
 
-    <!-- FASHION TRY-ON -->
-    <section id="fashion" class="tool-section">
+      <header class="topbar">
+        <button id="menuToggle" class="menu-toggle">☰</button>
+        <div>
+          <small>YOUR CREATIVE WORKSPACE</small>
+          <h2>AI Affiliate Studio</h2>
+        </div>
+        <div class="profile">AS</div>
+      </header>
 
-      <div class="section-heading">
-        <span class="eyebrow">AI IMAGE GENERATOR</span>
-        <h1>Fashion <span>Try-On</span></h1>
-        <p>Upload your model and outfit references. Customize your fashion photography prompt.</p>
-      </div>
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="tool-section active">
+        <div class="welcome">
+          <span class="eyebrow">WELCOME TO YOUR STUDIO</span>
+          <h1>Create. Promote. <span>Earn.</span></h1>
+          <p>Your all-in-one AI workspace for affiliate content creation.</p>
+        </div>
 
-      <div class="panel">
-        <h3>01. Reference Images</h3>
+        <h3 class="section-heading">Choose your AI tool</h3>
 
-        <div class="upload-grid">
+        <div class="tool-grid">
+          <button class="tool-card" data-tool="fashion">
+            <span class="tool-icon">✧</span>
+            <h3>Fashion Try-On</h3>
+            <p>Change outfits and create fashion photos.</p>
+          </button>
 
-          <div class="upload-box">
-            <label>Model Reference Image</label>
-            <input type="file" id="modelImage" accept="image/*">
-            <img id="modelPreview" class="preview">
-            <small>Upload the face/model reference.</small>
+          <button class="tool-card" data-tool="product">
+            <span class="tool-icon">▣</span>
+            <h3>Product Photography</h3>
+            <p>Create beautiful product images.</p>
+          </button>
+
+          <button class="tool-card" data-tool="ugc">
+            <span class="tool-icon">♡</span>
+            <h3>UGC Creator</h3>
+            <p>Make faceless product promotions.</p>
+          </button>
+
+          <button class="tool-card" data-tool="video">
+            <span class="tool-icon">▷</span>
+            <h3>Video Prompt Studio</h3>
+            <p>Create video prompts with selected movements.</p>
+          </button>
+
+          <button class="tool-card" data-tool="caption">
+            <span class="tool-icon">✎</span>
+            <h3>Caption & Script</h3>
+            <p>Generate hooks, captions and affiliate scripts.</p>
+          </button>
+
+          <button class="tool-card" data-tool="creations">
+            <span class="tool-icon">▤</span>
+            <h3>My Creations</h3>
+            <p>View your saved content.</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- FASHION TRY-ON -->
+      <section id="fashion" class="tool-section">
+        <div class="page-heading">
+          <span class="eyebrow">AI IMAGE GENERATOR</span>
+          <h1>Fashion Try-On</h1>
+          <p>Upload your model and outfit references.</p>
+        </div>
+
+        <div class="panel">
+          <h3>01. Reference Images</h3>
+          <div class="upload-grid">
+            <label class="upload-box">
+              <span>＋</span>
+              <strong>Model Reference</strong>
+              <small>Upload face or selfie</small>
+              <input type="file" id="modelImage" accept="image/*">
+              <img id="modelPreview" class="preview">
+            </label>
+
+            <label class="upload-box">
+              <span>＋</span>
+              <strong>Outfit Reference</strong>
+              <small>Upload clothes, shoes or bags</small>
+              <input type="file" id="outfitImage" accept="image/*">
+              <img id="outfitPreview" class="preview">
+            </label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>02. Studio Controls</h3>
+          <div class="settings-grid">
+
+            <label>Gender
+              <select>
+                <option>Auto Detect</option>
+                <option>Female</option>
+                <option>Male</option>
+              </select>
+            </label>
+
+            <label>Face Mode
+              <select>
+                <option>Preserve Original Face</option>
+                <option>Faceless</option>
+                <option>Headless</option>
+              </select>
+            </label>
+
+            <label>Body Framing
+              <select>
+                <option>Full Body</option>
+                <option>Half Body</option>
+                <option>Upper Body</option>
+                <option>Close-up</option>
+              </select>
+            </label>
+
+            <label>Pose
+              <select>
+                <option>Auto Pose</option>
+                <option>Standing</option>
+                <option>Walking</option>
+                <option>Sitting</option>
+                <option>Mirror Selfie</option>
+                <option>Back View</option>
+              </select>
+            </label>
+
+            <label>Camera Angle
+              <select>
+                <option>Auto Camera</option>
+                <option>Front View</option>
+                <option>Side View</option>
+                <option>Back View</option>
+                <option>Three-quarter View</option>
+              </select>
+            </label>
+
+            <label>Fashion Style
+              <select>
+                <option>Auto Fashion</option>
+                <option>Casual</option>
+                <option>Streetwear</option>
+                <option>Elegant</option>
+                <option>Korean Style</option>
+                <option>Y2K</option>
+                <option>Office Wear</option>
+              </select>
+            </label>
+
+            <label>Background
+              <select>
+                <option>Auto Background</option>
+                <option>Studio</option>
+                <option>Bedroom</option>
+                <option>Living Room</option>
+                <option>Mall</option>
+                <option>Outdoor</option>
+              </select>
+            </label>
+
+            <label>Lighting
+              <select>
+                <option>Auto Lighting</option>
+                <option>Natural Daylight</option>
+                <option>Soft Lighting</option>
+                <option>Studio Lighting</option>
+                <option>Golden Hour</option>
+              </select>
+            </label>
+
+            <label>Aspect Ratio
+              <select>
+                <option>9:16</option>
+                <option>1:1</option>
+                <option>4:5</option>
+                <option>16:9</option>
+              </select>
+            </label>
+
+            <label>Quality
+              <select>
+                <option>Standard</option>
+                <option>HD</option>
+                <option>Ultra HD</option>
+              </select>
+            </label>
+
           </div>
 
-          <div class="upload-box">
-            <label>Outfit Reference Image</label>
-            <input type="file" id="outfitImage" accept="image/*">
-            <img id="outfitPreview" class="preview">
-            <small>Upload the exact clothing reference.</small>
-          </div>
-
+          <button class="generate-btn" id="fashionGenerate">
+            ✦ Generate Fashion Image
+          </button>
+          <p id="fashionMessage" class="message"></p>
         </div>
-      </div>
+      </section>
 
-      <div class="panel">
-        <h3>02. Model Settings</h3>
-
-        <div class="settings-grid">
-
-          <label>Gender
-            <select id="fashionGender">
-              <option>Female</option>
-              <option>Male</option>
-              <option>Preserve reference</option>
-            </select>
-          </label>
-
-          <label>Face Mode
-            <select id="faceMode">
-              <option>Exact face preservation</option>
-              <option>Maximum identity consistency</option>
-              <option>Natural realistic face</option>
-            </select>
-          </label>
-
-          <label>Body Framing
-            <select id="bodyFraming">
-              <option>Full body including feet</option>
-              <option>Three-quarter body</option>
-              <option>Waist up</option>
-              <option>Upper body</option>
-            </select>
-          </label>
-
-          <label>Pose
-            <select id="fashionPose">
-              <option>Natural standing pose</option>
-              <option>Walking pose</option>
-              <option>One hand on waist</option>
-              <option>Both hands relaxed</option>
-              <option>Fashion model pose</option>
-              <option>Casual candid pose</option>
-              <option>Side pose</option>
-              <option>Back pose</option>
-            </select>
-          </label>
-
-          <label>Camera Angle
-            <select id="fashionAngle">
-              <option>Eye-level</option>
-              <option>Full body straight angle</option>
-              <option>Slight low angle</option>
-              <option>Slight high angle</option>
-              <option>Three-quarter angle</option>
-            </select>
-          </label>
-
-          <label>Fashion Style
-            <select id="fashionStyle">
-              <option>Realistic fashion photography</option>
-              <option>Luxury editorial</option>
-              <option>Minimalist aesthetic</option>
-              <option>Streetwear photography</option>
-              <option>Casual lifestyle</option>
-              <option>Clean commercial photography</option>
-              <option>Social media affiliate style</option>
-            </select>
-          </label>
-
+      <!-- OTHER TOOLS -->
+      <section id="product" class="tool-section">
+        <div class="page-heading">
+          <h1>Product Photography</h1>
+          <p>Create product images for your affiliate content.</p>
         </div>
-      </div>
-
-      <div class="panel">
-        <h3>03. Background and Lighting</h3>
-
-        <div class="settings-grid">
-
+        <div class="panel">
+          <label class="upload-box">
+            <span>＋</span>
+            <strong>Upload Product Image</strong>
+            <small>Select your product photo</small>
+            <input type="file" accept="image/*">
+          </label>
           <label>Background
-            <select id="fashionBackground">
-              <option>Modern minimalist room</option>
-              <option>Luxury bedroom</option>
-              <option>Walk-in closet</option>
-              <option>Fashion studio</option>
-              <option>Minimalist living room</option>
-              <option>Outdoor garden</option>
-              <option>Shopping mall</option>
-              <option>Plain studio background</option>
-              <option>Modern hallway</option>
-              <option>Custom background</option>
+            <select>
+              <option>Studio</option>
+              <option>Minimalist</option>
+              <option>Bedroom</option>
+              <option>Outdoor</option>
             </select>
           </label>
-
-          <label>Background Color
-            <select id="fashionBgColor">
-              <option>Warm beige</option>
-              <option>White</option>
-              <option>Cream</option>
-              <option>Gray</option>
-              <option>Black</option>
-              <option>Brown</option>
-              <option>Pink</option>
-              <option>Pastel colors</option>
-              <option>Natural colors</option>
-            </select>
-          </label>
-
-          <label>Lighting
-            <select id="fashionLighting">
-              <option>Soft natural daylight</option>
-              <option>Professional studio lighting</option>
-              <option>Warm indoor lighting</option>
-              <option>Bright commercial lighting</option>
-              <option>Golden hour lighting</option>
-              <option>Soft cinematic lighting</option>
-            </select>
-          </label>
-
-          <label>Aspect Ratio
-            <select id="fashionRatio">
-              <option>9:16 vertical</option>
-              <option>4:5 portrait</option>
-              <option>1:1 square</option>
-              <option>16:9 landscape</option>
-            </select>
-          </label>
-
-          <label>Image Quality
-            <select id="fashionQuality">
-              <option>Ultra realistic, 4K HD</option>
-              <option>High resolution, 8K detail</option>
-              <option>Professional commercial quality</option>
-              <option>Photorealistic HD</option>
-            </select>
-          </label>
-
+          <button class="generate-btn">✦ Generate Product Image</button>
         </div>
-      </div>
+      </section>
 
-      <button class="generate-btn" id="fashionGenerate">✦ Generate Fashion Prompt</button>
-      <p class="message" id="fashionMessage"></p>
-      <div id="fashionOutput"></div>
-
-    </section>
-
-
-    <!-- PRODUCT PHOTOGRAPHY -->
-    <section id="product" class="tool-section">
-
-      <div class="section-heading">
-        <span class="eyebrow">AI PRODUCT IMAGE GENERATOR</span>
-        <h1>Product <span>Photography</span></h1>
-        <p>Create professional product scenes without changing the original product.</p>
-      </div>
-
-      <div class="panel">
-        <h3>01. Product Reference</h3>
-
-        <div class="upload-box">
-          <label>Upload Product Image</label>
-          <input type="file" id="productImage" accept="image/*">
-          <img id="productPreview" class="preview">
-          <small>Use a clear image showing the original product and its label.</small>
+      <section id="ugc" class="tool-section">
+        <div class="page-heading">
+          <h1>UGC Creator</h1>
+          <p>Create faceless product promotion concepts.</p>
         </div>
-      </div>
-
-      <div class="panel">
-        <h3>02. Background and Display</h3>
-
-        <div class="settings-grid">
-
-          <label>Background
-            <select id="productBackground">
-              <option>Minimalist studio</option>
-              <option>Luxury bedroom</option>
-              <option>Modern living room</option>
-              <option>Vanity table setup</option>
-              <option>Beauty studio</option>
-              <option>Kitchen counter</option>
-              <option>Outdoor natural setting</option>
-              <option>Luxury showroom</option>
-              <option>Plain background</option>
-              <option>Custom lifestyle setting</option>
-            </select>
+        <div class="panel">
+          <label class="upload-box">
+            <span>＋</span>
+            <strong>Upload Product</strong>
+            <small>Select product image</small>
+            <input type="file" accept="image/*">
           </label>
-
-          <label>Background Color
-            <select id="productBgColor">
-              <option>Warm beige</option>
-              <option>White</option>
-              <option>Cream</option>
-              <option>Pastel pink</option>
-              <option>Light gray</option>
-              <option>Dark gray</option>
-              <option>Black</option>
-              <option>Brown</option>
-              <option>Custom neutral color</option>
-            </select>
-          </label>
-
-          <label>Display Surface
-            <select id="productSurface">
-              <option>No table</option>
-              <option>Beige fabric</option>
-              <option>White platform</option>
-              <option>Wooden table</option>
-              <option>Marble table</option>
-              <option>Glass table</option>
-              <option>Vanity table</option>
-              <option>White pedestal</option>
-              <option>Stone surface</option>
-            </select>
-          </label>
-
-          <label>Decorative Props
-            <select id="productProps">
-              <option>No additional props</option>
-              <option>Flowers</option>
-              <option>Books and magazines</option>
-              <option>Skincare accessories</option>
-              <option>Minimalist decor</option>
-              <option>Soft fabric</option>
-              <option>Green plants</option>
-              <option>Luxury decorative objects</option>
-              <option>Relevant lifestyle accessories</option>
-            </select>
-          </label>
-
-        </div>
-      </div>
-
-      <div class="panel">
-        <h3>03. Photography Settings</h3>
-
-        <div class="settings-grid">
-
-          <label>Photography Style
-            <select id="productStyle">
-              <option>Professional commercial photography</option>
-              <option>Luxury product photography</option>
-              <option>Minimalist product photography</option>
-              <option>Clean aesthetic photography</option>
-              <option>Social media affiliate photography</option>
-              <option>Lifestyle product photography</option>
-              <option>Premium studio photography</option>
-            </select>
-          </label>
-
-          <label>Camera Angle
-            <select id="productAngle">
-              <option>Front view</option>
-              <option>45-degree angle</option>
-              <option>Eye-level view</option>
-              <option>Slight top-down view</option>
-              <option>Close-up detail shot</option>
-              <option>Three-quarter product view</option>
-            </select>
-          </label>
-
-          <label>Lighting
-            <select id="productLighting">
-              <option>Soft natural daylight</option>
-              <option>Bright studio lighting</option>
-              <option>Softbox lighting</option>
-              <option>Warm luxury lighting</option>
-              <option>Natural window lighting</option>
-              <option>Cinematic lighting</option>
-            </select>
-          </label>
-
-          <label>Aspect Ratio
-            <select id="productRatio">
-              <option>9:16 vertical</option>
-              <option>4:5 portrait</option>
-              <option>1:1 square</option>
-              <option>16:9 landscape</option>
-            </select>
-          </label>
-
-          <label>Quality
-            <select id="productQuality">
-              <option>Ultra realistic 4K HD</option>
-              <option>8K professional detail</option>
-              <option>Commercial studio quality</option>
-              <option>Photorealistic high resolution</option>
-            </select>
-          </label>
-
-        </div>
-      </div>
-
-      <button class="generate-btn" id="productGenerate">✦ Generate Product Prompt</button>
-      <p class="message" id="productMessage"></p>
-      <div id="productOutput"></div>
-
-    </section>
-
-
-    <!-- UGC CREATOR -->
-    <section id="ugc" class="tool-section">
-
-      <div class="section-heading">
-        <span class="eyebrow">AI VIDEO PROMPT GENERATOR</span>
-        <h1>UGC <span>Creator</span></h1>
-        <p>Create engaging affiliate video prompts with natural product demonstrations and different movements.</p>
-      </div>
-
-      <div class="panel">
-        <h3>01. Product Information</h3>
-
-        <div class="upload-box">
-          <label>Product Reference Image</label>
-          <input type="file" id="ugcImage" accept="image/*">
-          <img id="ugcPreview" class="preview">
-          <small>Upload the exact product image.</small>
-        </div>
-
-        <div class="settings-grid">
-          <label>Product Name
-            <input type="text" id="ugcProductName" placeholder="Enter product name">
-          </label>
-
-          <label>Product Category
-            <select id="ugcCategory">
-              <option>Fashion and Clothing</option>
-              <option>Beauty and Skincare</option>
-              <option>Makeup</option>
-              <option>Accessories</option>
-              <option>Bags and Wallets</option>
-              <option>Electronics</option>
-              <option>Home and Living</option>
-              <option>Food and Beverage</option>
-              <option>Other</option>
+          <label>Content Style
+            <select>
+              <option>Faceless</option>
+              <option>Hand Showcase</option>
+              <option>Product Close-up</option>
+              <option>Lifestyle</option>
             </select>
           </label>
         </div>
+      </section>
 
-        <label class="full-label">Product Features and Description
-          <textarea id="ugcFeatures" rows="4" placeholder="Enter the actual product features, materials, colors, benefits, and details."></textarea>
-        </label>
-      </div>
-
-      <div class="panel">
-        <h3>02. Video Presentation</h3>
-
-        <div class="settings-grid">
-
+      <section id="video" class="tool-section">
+        <div class="page-heading">
+          <h1>Video Prompt Studio</h1>
+          <p>Build video concepts using selections.</p>
+        </div>
+        <div class="panel">
+          <label>Movement
+            <select>
+              <option>Natural Movement</option>
+              <option>Slow Hand Movement</option>
+              <option>Walking</option>
+              <option>Product Showcase</option>
+              <option>Camera Zoom</option>
+            </select>
+          </label>
           <label>Video Style
-            <select id="ugcStyle">
-              <option>Natural TikTok affiliate video</option>
-              <option>Product review</option>
-              <option>Unboxing video</option>
-              <option>Product demonstration</option>
-              <option>Get ready with me</option>
-              <option>Fashion showcase</option>
-              <option>Beauty commercial</option>
-              <option>Lifestyle advertisement</option>
-              <option>Problem and solution presentation</option>
+            <select>
+              <option>Realistic UGC</option>
+              <option>Fashion Showcase</option>
+              <option>Beauty Advertisement</option>
             </select>
           </label>
+        </div>
+      </section>
 
-          <label>Presenter
-            <select id="ugcPresenter">
-              <option>Female presenter</option>
-              <option>Male presenter</option>
-              <option>Hands-only demonstration</option>
-              <option>Product-only video</option>
-              <option>Preserve uploaded model reference</option>
+      <section id="caption" class="tool-section">
+        <div class="page-heading">
+          <h1>Caption & Script Generator</h1>
+          <p>Create content for your affiliate products.</p>
+        </div>
+        <div class="panel">
+          <label>Product Name
+            <input type="text" placeholder="Enter product name">
+          </label>
+          <label>Content Type
+            <select>
+              <option>Gen Z Caption</option>
+              <option>Affiliate Script</option>
+              <option>Product Hook</option>
+              <option>Live Selling Script</option>
+              <option>Product Description</option>
             </select>
           </label>
-
-          <label>Presenter Personality
-            <select id="ugcPersonality">
-              <option>Friendly and relatable</option>
-              <option>Confident and persuasive</option>
-              <option>Calm and informative</option>
-              <option>Energetic and expressive</option>
-              <option>Soft-spoken and natural</option>
-              <option>Professional product reviewer</option>
-            </select>
-          </label>
-
           <label>Language
-            <select id="ugcLanguage">
-              <option>Natural Taglish</option>
-              <option>Filipino / Tagalog</option>
+            <select>
+              <option>Taglish</option>
+              <option>Tagalog</option>
               <option>English</option>
-              <option>Casual Gen Z Taglish</option>
             </select>
           </label>
-
-          <label>Video Duration
-            <select id="ugcDuration">
-              <option>8 seconds</option>
-              <option>10 seconds</option>
-              <option>15 seconds</option>
-              <option>20 seconds</option>
-              <option>30 seconds</option>
-              <option>45 seconds</option>
-              <option>60 seconds</option>
-            </select>
-          </label>
-
-          <label>Aspect Ratio
-            <select id="ugcRatio">
-              <option>9:16 vertical</option>
-              <option>16:9 landscape</option>
-              <option>1:1 square</option>
-            </select>
-          </label>
-
         </div>
-      </div>
+      </section>
 
-      <div class="panel">
-        <h3>03. Movement and Camera</h3>
-
-        <div class="settings-grid">
-
-          <label>Hand Movement
-            <select id="ugcHands">
-              <option>Natural hand gestures</option>
-              <option>Hold product toward camera</option>
-              <option>Point at product features</option>
-              <option>Slowly rotate product</option>
-              <option>Touch and demonstrate product</option>
-              <option>Show product details</option>
-              <option>Unboxing movements</option>
-              <option>Minimal hand movement</option>
-              <option>Both hands demonstrating product</option>
-            </select>
-          </label>
-
-          <label>Body Movement
-            <select id="ugcBody">
-              <option>Natural standing movement</option>
-              <option>Subtle body movement</option>
-              <option>Walking while presenting</option>
-              <option>Seated product demonstration</option>
-              <option>Turn toward camera</option>
-              <option>Natural lifestyle movement</option>
-              <option>Stationary presenter</option>
-            </select>
-          </label>
-
-          <label>Camera Movement
-            <select id="ugcCamera">
-              <option>Static camera</option>
-              <option>Slow zoom in</option>
-              <option>Slow zoom out</option>
-              <option>Gentle handheld movement</option>
-              <option>Close-up product tracking</option>
-              <option>Smooth side movement</option>
-              <option>Product-focused camera movement</option>
-            </select>
-          </label>
-
-          <label>Shot Type
-            <select id="ugcShot">
-              <option>Medium shot</option>
-              <option>Full body shot</option>
-              <option>Waist-up shot</option>
-              <option>Close-up product shot</option>
-              <option>Over-the-shoulder shot</option>
-              <option>Hands-only close-up</option>
-            </select>
-          </label>
-
+      <section id="creations" class="tool-section">
+        <div class="page-heading">
+          <h1>My Creations</h1>
+          <p>Your saved AI content will appear here.</p>
         </div>
-      </div>
-
-      <div class="panel">
-        <h3>04. Background and Scene</h3>
-
-        <div class="settings-grid">
-
-          <label>Background
-            <select id="ugcBackground">
-              <option>Minimalist bedroom</option>
-              <option>Vanity table</option>
-              <option>Modern living room</option>
-              <option>Clean studio</option>
-              <option>Fashion room</option>
-              <option>Kitchen</option>
-              <option>Outdoor setting</option>
-              <option>Shopping area</option>
-              <option>Plain background</option>
-            </select>
-          </label>
-
-          <label>Background Color
-            <select id="ugcBgColor">
-              <option>Warm beige</option>
-              <option>White</option>
-              <option>Cream</option>
-              <option>Gray</option>
-              <option>Pink</option>
-              <option>Brown</option>
-              <option>Black</option>
-              <option>Natural neutral tones</option>
-            </select>
-          </label>
-
-          <label>Lighting
-            <select id="ugcLighting">
-              <option>Natural daylight</option>
-              <option>Soft studio lighting</option>
-              <option>Warm indoor lighting</option>
-              <option>Bright commercial lighting</option>
-              <option>Soft cinematic lighting</option>
-            </select>
-          </label>
-
-          <label>Video Quality
-            <select id="ugcQuality">
-              <option>Realistic 4K HD</option>
-              <option>Ultra realistic cinematic quality</option>
-              <option>Professional commercial quality</option>
-              <option>Natural smartphone video quality</option>
-            </select>
-          </label>
-
+        <div class="panel">
+          <p>No saved creations yet.</p>
         </div>
-      </div>
+      </section>
 
-      <div class="panel">
-        <h3>05. Script and Marketing</h3>
+      <footer>
+        AI Affiliate Studio · Your Personal Creative Workspace
+      </footer>
 
-        <div class="settings-grid">
+    </main>
+  </div>
 
-          <label>Hook Style
-            <select id="ugcHook">
-              <option>Attention-grabbing opening</option>
-              <option>Relatable problem hook</option>
-              <option>Curiosity hook</option>
-              <option>Product discovery hook</option>
-              <option>Gen Z style hook</option>
-              <option>Honest review hook</option>
-              <option>Benefit-focused hook</option>
-            </select>
-          </label>
-
-          <label>Call to Action
-            <select id="ugcCTA">
-              <option>Check the yellow basket</option>
-              <option>Tap the product link</option>
-              <option>Check the product details</option>
-              <option>Discover the product</option>
-              <option>Shop when ready</option>
-            </select>
-          </label>
-
-        </div>
-
-        <label class="full-label">Additional Instructions
-          <textarea id="ugcExtra" rows="3" placeholder="Optional: add specific instructions for the video."></textarea>
-        </label>
-      </div>
-
-      <button class="generate-btn" id="ugcGenerate">✦ Generate UGC Video Prompt</button>
-      <p class="message" id="ugcMessage"></p>
-      <div id="ugcOutput"></div>
-
-    </section>
-
-  </main>
-</div>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
-</html>
+            </html>
+            
