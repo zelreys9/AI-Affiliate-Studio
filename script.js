@@ -247,46 +247,59 @@ document.addEventListener("DOMContentLoaded", function () {
     const prompt = `
 Create a professional ${style} product photograph using the uploaded reference image.
 
-PRODUCT PRESERVATION — VERY IMPORTANT:
-Use the uploaded product as the exact visual reference.
-Preserve the product's original physical appearance and identity.
-Do not redesign, replace, reinterpret, or modify the product.
 
-Keep ALL original details unchanged, including:
-- Original shape, structure, size, and proportions
-- Original colors, materials, and textures
-- Packaging and product components
-- Brand name, logo, and label
-- All printed words, letters, numbers, symbols, and spelling
-- Original placement and design of product details
+const preservation = `
+PRODUCT PRESERVATION SETTINGS:
 
-Do not invent, remove, rewrite, translate, or distort any product text.
-Do not add fake logos, labels, or product features.
-Only change the environment, background, lighting, and presentation.
+Accuracy Level:
+${document.getElementById("productPreservation").value}
+
+${document.getElementById("productColor").checked ? "- Preserve the exact original product colors.\n" : ""}
+${document.getElementById("productShape").checked ? "- Preserve the exact shape, structure, and proportions.\n" : ""}
+${document.getElementById("productLogo").checked ? "- Preserve the original brand name and logo.\n" : ""}
+${document.getElementById("productLabel").checked ? "- Preserve the original packaging and labels.\n" : ""}
+${document.getElementById("productText").checked ? "- Preserve all printed text, letters, numbers, symbols, and spelling.\n" : ""}
+${document.getElementById("productDetails").checked ? "- Preserve all original product features and components.\n" : ""}
+
+Do not invent product features.
+Do not create fake logos or labels.
+Do not falsely represent the product.
+`;
+
+const prompt = `
+Create a professional ${style} product photograph using the uploaded reference image.
+
+${preservation}
 
 SCENE SETTINGS:
+
 Background: ${background}
-Background color: ${bgColor}
-Display surface: ${surface}
-Photography style: ${style}
-Camera angle: ${angle}
+Background Color: ${bgColor}
+Display Surface: ${surface}
+Photography Style: ${style}
+Camera Angle: ${angle}
 Lighting: ${lighting}
-Decorative props: ${props}
+Decorative Props: ${props}
 
 IMAGE SETTINGS:
-Aspect ratio: ${ratio}
+
+Aspect Ratio: ${ratio}
 Quality: ${quality}
 
 COMPOSITION:
-Keep the entire product clearly visible and recognizable.
-Make the product the main subject of the photograph.
-Use realistic shadows, natural perspective, and professional composition.
-Ensure that props do not cover the product or its label.
+
+Keep the entire product clearly visible.
+Make the product the main subject.
+Use realistic shadows and natural perspective.
+Ensure that decorative props do not cover the product.
+Maintain accurate product proportions and details.
 
 FINAL RESULT:
-A realistic, polished, professional affiliate product photograph
-with the exact original product appearance preserved.
+
+Create a realistic, polished, professional affiliate product photograph
+while preserving the original product identity and appearance.
 `;
+
 
     productOutput.innerHTML = `
       <div class="panel prompt-result">
