@@ -239,29 +239,145 @@
       </section>
 
       <!-- OTHER TOOLS -->
-      <section id="product" class="tool-section">
-        <div class="page-heading">
-          <h1>Product Photography</h1>
-          <p>Create product images for your affiliate content.</p>
-        </div>
-        <div class="panel">
-          <label class="upload-box">
-            <span>＋</span>
-            <strong>Upload Product Image</strong>
-            <small>Select your product photo</small>
-            <input type="file" accept="image/*">
-          </label>
-          <label>Background
-            <select>
-              <option>Studio</option>
-              <option>Minimalist</option>
-              <option>Bedroom</option>
-              <option>Outdoor</option>
-            </select>
-          </label>
-          <button class="generate-btn">✦ Generate Product Image</button>
-        </div>
-      </section>
+      
+<section id="product" class="tool-section">
+  <div class="page-heading">
+    <h1>Product Photography</h1>
+    <p>Create professional product photos while preserving the original product details.</p>
+  </div>
+
+  <div class="panel">
+    <h3>01. Product Reference</h3>
+
+    <label class="upload-box">
+      <span>＋</span>
+      <strong>Upload Product Image</strong>
+      <small>Choose a clear photo of your product</small>
+      <input type="file" id="productImage" accept="image/*">
+      <img id="productPreview" class="preview" alt="Product preview">
+    </label>
+
+    <p class="hint">
+      Keep the product's original shape, color, packaging, logo, label,
+      brand name, spelling, numbers, and printed text unchanged.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h3>02. Background & Scene</h3>
+
+    <div class="settings-grid">
+      <label>Background / Scene
+        <select id="productBackground">
+          <option value="Minimalist studio">Minimalist studio</option>
+          <option value="Luxury product studio">Luxury product studio</option>
+          <option value="Bedroom vanity">Bedroom vanity</option>
+          <option value="Living room table">Living room table</option>
+          <option value="Kitchen counter">Kitchen counter</option>
+          <option value="Cafe table">Cafe table</option>
+          <option value="Outdoor garden">Outdoor garden</option>
+          <option value="Window-side setup">Window-side setup</option>
+          <option value="Solid color backdrop">Solid color backdrop</option>
+        </select>
+      </label>
+
+      <label>Background Color
+        <select id="productBgColor">
+          <option value="Warm white">Warm white</option>
+          <option value="Pure white">Pure white</option>
+          <option value="Beige">Beige</option>
+          <option value="Cream">Cream</option>
+          <option value="Soft pink">Soft pink</option>
+          <option value="Lavender">Lavender</option>
+          <option value="Pastel blue">Pastel blue</option>
+          <option value="Light gray">Light gray</option>
+          <option value="Charcoal">Charcoal</option>
+          <option value="Black">Black</option>
+          <option value="Sage green">Sage green</option>
+          <option value="Wood tone">Wood tone</option>
+        </select>
+      </label>
+
+      <label>Display Surface
+        <select id="productSurface">
+          <option value="Marble table">Marble table</option>
+          <option value="Wooden table">Wooden table</option>
+          <option value="Glass table">Glass table</option>
+          <option value="Acrylic platform">Acrylic platform</option>
+          <option value="Stone surface">Stone surface</option>
+          <option value="Fabric surface">Fabric surface</option>
+          <option value="Concrete surface">Concrete surface</option>
+          <option value="No table or platform">No table or platform</option>
+        </select>
+      </label>
+
+      <label>Photography Style
+        <select id="productStyle">
+          <option value="Photorealistic commercial photography">Photorealistic commercial</option>
+          <option value="Clean minimalist">Clean minimalist</option>
+          <option value="Luxury editorial">Luxury editorial</option>
+          <option value="Soft feminine aesthetic">Soft feminine aesthetic</option>
+          <option value="Pinterest aesthetic">Pinterest aesthetic</option>
+          <option value="Lifestyle product photography">Lifestyle photography</option>
+        </select>
+      </label>
+
+      <label>Camera Angle
+        <select id="productAngle">
+          <option value="Front view">Front view</option>
+          <option value="45-degree angle">45-degree angle</option>
+          <option value="Top-down flat lay">Top-down flat lay</option>
+          <option value="Close-up detail shot">Close-up detail shot</option>
+          <option value="Eye-level view">Eye-level view</option>
+        </select>
+      </label>
+
+      <label>Lighting
+        <select id="productLighting">
+          <option value="Soft natural window light">Soft natural light</option>
+          <option value="Bright studio lighting">Bright studio lighting</option>
+          <option value="Warm golden lighting">Warm golden lighting</option>
+          <option value="Soft diffused lighting">Soft diffused lighting</option>
+          <option value="Dramatic studio lighting">Dramatic studio lighting</option>
+        </select>
+      </label>
+
+      <label>Props
+        <select id="productProps">
+          <option value="No extra props">No extra props</option>
+          <option value="Minimal decorative props">Minimal decorative props</option>
+          <option value="Flowers and books">Flowers and books</option>
+          <option value="Elegant accessories">Elegant accessories</option>
+          <option value="Natural elements">Natural elements</option>
+        </select>
+      </label>
+
+      <label>Image Ratio
+        <select id="productRatio">
+          <option value="9:16 vertical">9:16 Vertical</option>
+          <option value="1:1 square">1:1 Square</option>
+          <option value="4:5 portrait">4:5 Portrait</option>
+          <option value="16:9 landscape">16:9 Landscape</option>
+        </select>
+      </label>
+
+      <label>Image Quality
+        <select id="productQuality">
+          <option value="High detail, realistic quality">High Detail</option>
+          <option value="Ultra realistic commercial quality">Ultra Realistic</option>
+          <option value="Professional 4K-style quality">4K-style</option>
+        </select>
+      </label>
+    </div>
+
+    <button class="generate-btn" id="productGenerate">
+      ✦ Generate Product Photography Prompt
+    </button>
+
+    <p id="productMessage" class="message" aria-live="polite"></p>
+    <div id="productOutput"></div>
+  </div>
+</section>
 
       <section id="ugc" class="tool-section">
         <div class="page-heading">
