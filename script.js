@@ -332,3 +332,20 @@ while preserving the original product identity and appearance.
   
 
 });
+  // THEME SWITCHER
+  const themeSelector = document.getElementById("themeSelector");
+
+  if (themeSelector) {
+    const savedTheme = localStorage.getItem("affiliateStudioTheme") || "purple";
+
+    document.body.setAttribute("data-theme", savedTheme);
+    themeSelector.value = savedTheme;
+
+    themeSelector.addEventListener("change", function () {
+      const selectedTheme = this.value;
+
+      document.body.setAttribute("data-theme", selectedTheme);
+      localStorage.setItem("affiliateStudioTheme", selectedTheme);
+    });
+  }
+  
