@@ -476,3 +476,121 @@ footer {
     font-size: 25px;
   }
   }
+/* =================================
+   UGC CREATOR - 7 THEMES ONLY
+================================= */
+
+#ugc[data-theme="purple"] {
+  --ugc-bg: #0b0b18;
+  --ugc-panel: #131528;
+  --ugc-panel2: #191d35;
+  --ugc-accent: #9b55ef;
+  --ugc-accent2: #d34cae;
+  --ugc-text: #f5f3ff;
+  --ugc-muted: #a5a3b8;
+  --ugc-border: rgba(255,255,255,.10);
+}
+
+#ugc[data-theme="beige"] {
+  --ugc-bg: #f4eee5;
+  --ugc-panel: #fffaf3;
+  --ugc-panel2: #eee3d5;
+  --ugc-accent: #ad8256;
+  --ugc-accent2: #d4a373;
+  --ugc-text: #40352b;
+  --ugc-muted: #887968;
+  --ugc-border: #e2d5c5;
+}
+
+#ugc[data-theme="emerald"] {
+  --ugc-bg: #101820;
+  --ugc-panel: #18252b;
+  --ugc-panel2: #20343a;
+  --ugc-accent: #00a889;
+  --ugc-accent2: #63d8b7;
+  --ugc-text: #effffb;
+  --ugc-muted: #a5c5bc;
+  --ugc-border: rgba(99,216,183,.18);
+}
+
+#ugc[data-theme="blush"] {
+  --ugc-bg: #fff0f5;
+  --ugc-panel: #ffffff;
+  --ugc-panel2: #fce4ed;
+  --ugc-accent: #d85b91;
+  --ugc-accent2: #ed8bb3;
+  --ugc-text: #492c3a;
+  --ugc-muted: #987487;
+  --ugc-border: #f1d3e0;
+}
+
+#ugc[data-theme="ocean"] {
+  --ugc-bg: #101b2d;
+  --ugc-panel: #172943;
+  --ugc-panel2: #203957;
+  --ugc-accent: #38a9e8;
+  --ugc-accent2: #73d5f5;
+  --ugc-text: #f0f8ff;
+  --ugc-muted: #a8c1d8;
+  --ugc-border: rgba(115,213,245,.18);
+}
+
+#ugc[data-theme="gray"] {
+  --ugc-bg: #e9ebef;
+  --ugc-panel: #f7f8fa;
+  --ugc-panel2: #e1e4e9;
+  --ugc-accent: #596579;
+  --ugc-accent2: #8994a5;
+  --ugc-text: #252b35;
+  --ugc-muted: #687384;
+  --ugc-border: #d1d5dc;
+}
+
+#ugc[data-theme="white"] {
+  --ugc-bg: #ffffff;
+  --ugc-panel: #ffffff;
+  --ugc-panel2: #f5f6f8;
+  --ugc-accent: #64748b;
+  --ugc-accent2: #94a3b8;
+  --ugc-text: #202938;
+  --ugc-muted: #738094;
+  --ugc-border: #e2e6ec;
+}
+
+/* APPLY COLORS ONLY INSIDE UGC */
+
+#ugc {
+  background: var(--ugc-bg);
+  color: var(--ugc-text);
+  border-color: var(--ugc-border);
+}
+
+#ugc .panel {
+  background: var(--ugc-panel);
+  color: var(--ugc-text);
+  border: 1px solid var(--ugc-border);
+}
+
+#ugc .settings-grid select,
+#ugc input,
+#ugc textarea,
+#ugc select {
+  background-color: var(--ugc-panel2);
+  color: var(--ugc-text);
+  border-color: var(--ugc-border);
+}
+
+#ugc label,
+#ugc p {
+  color: var(--ugc-text);
+}
+
+#ugc button {
+  background: linear-gradient(
+    135deg,
+    var(--ugc-accent),
+    var(--ugc-accent2)
+  );
+  color: #ffffff;
+  border: none;
+}
