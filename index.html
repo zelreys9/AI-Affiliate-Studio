@@ -393,6 +393,61 @@
     <input type="file" id="ugcImage" accept="image/*">
     <img id="ugcPreview" class="preview">
 
+<div class="panel preservation-panel">
+  <h3>🔒 Product Preservation Settings</h3>
+  <p>Protect the exact original appearance of your product.</p>
+
+  <label>Product Accuracy
+    <select id="ugcPreservation">
+      <option value="Strict Exact Product Preservation">
+        Strict – Exact Product Preservation
+      </option>
+      <option value="Maximum Product Similarity">
+        Maximum Product Similarity
+      </option>
+    </select>
+  </label>
+
+  <div class="preservation-options">
+
+    <label>
+      <input type="checkbox" id="ugcColor" checked>
+      Preserve Original Product Color
+    </label>
+
+    <label>
+      <input type="checkbox" id="ugcShape" checked>
+      Preserve Exact Shape and Structure
+    </label>
+
+    <label>
+      <input type="checkbox" id="ugcLogo" checked>
+      Preserve Brand Name and Logo
+    </label>
+
+    <label>
+      <input type="checkbox" id="ugcLabel" checked>
+      Preserve Original Packaging and Label
+    </label>
+
+    <label>
+      <input type="checkbox" id="ugcText" checked>
+      Preserve All Printed Text and Spelling
+    </label>
+
+    <label>
+      <input type="checkbox" id="ugcDetails" checked>
+      Preserve All Product Features and Details
+    </label>
+
+    <label>
+      <input type="checkbox" id="ugcConsistency" checked>
+      Maintain Product Consistency in Every Frame
+    </label>
+
+  </div>
+</div>
+    
     <div class="settings-grid">
 
       <label>UGC Video Style
