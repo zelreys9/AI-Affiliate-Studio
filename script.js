@@ -193,3 +193,128 @@ document.addEventListener("DOMContentLoaded", function () {
   console.log("AI Affiliate Studio is ready!");
 
 });
+// ==========================================
+// PRODUCT PHOTOGRAPHY GENERATOR
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+  const productImage = document.getElementById("productImage");
+  const productPreview = document.getElementById("productPreview");
+  const generateButton = document.getElementById("productGenerate");
+  const productMessage = document.getElementById("productMessage");
+  const productOutput = document.getElementById("productOutput");
+
+  if (!productImage || !generateButton || !productOutput) return;
+
+  let uploadedProductImage = "";
+
+  // PRODUCT IMAGE PREVIEW
+  productImage.addEventListener("change", function () {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      productMessage.textContent = "Please upload a valid image.";
+      return;
+    }
+
+    uploadedProductImage = URL.createObjectURL(file);
+
+    if (productPreview) {
+      productPreview.src = uploadedProductImage;
+      productPreview.style.display = "block";
+    }
+
+    productMessage.textContent = "Product image uploaded successfully!";
+  });
+
+  // GENERATE PRODUCT PHOTOGRAPHY PROMPT
+  generateButton.addEventListener("click", function () {
+    if (!productImage.files.length) {
+      productMessage.textContent = "Please upload your product image first.";
+      return;
+    }
+
+    const background = document.getElementById("productBackground").value;
+    const bgColor = document.getElementById("productBgColor").value;
+    const surface = document.getElementById("productSurface").value;
+    const style = document.getElementById("productStyle").value;
+    const angle = document.getElementById("productAngle").value;
+    const lighting = document.getElementById("productLighting").value;
+    const props = document.getElementById("productProps").value;
+    const ratio = document.getElementById("productRatio").value;
+    const quality = document.getElementById("productQuality").value;
+
+    const prompt = `
+Create a professional ${style} product photograph using the uploaded reference image.
+
+PRODUCT PRESERVATION — VERY IMPORTANT:
+Use the uploaded product as the exact visual reference.
+Preserve the product's original physical appearance and identity.
+Do not redesign, replace, reinterpret, or modify the product.
+
+Keep ALL original details unchanged, including:
+- Original shape, structure, size, and proportions
+- Original colors, materials, and textures
+- Packaging and product components
+- Brand name, logo, and label
+- All printed words, letters, numbers, symbols, and spelling
+- Original placement and design of product details
+
+Do not invent, remove, rewrite, translate, or distort any product text.
+Do not add fake logos, labels, or product features.
+Only change the environment, background, lighting, and presentation.
+
+SCENE SETTINGS:
+Background: ${background}
+Background color: ${bgColor}
+Display surface: ${surface}
+Photography style: ${style}
+Camera angle: ${angle}
+Lighting: ${lighting}
+Decorative props: ${props}
+
+IMAGE SETTINGS:
+Aspect ratio: ${ratio}
+Quality: ${quality}
+
+COMPOSITION:
+Keep the entire product clearly visible and recognizable.
+Make the product the main subject of the photograph.
+Use realistic shadows, natural perspective, and professional composition.
+Ensure that props do not cover the product or its label.
+
+FINAL RESULT:
+A realistic, polished, professional affiliate product photograph
+with the exact original product appearance preserved.
+`;
+
+    productOutput.innerHTML = `
+      <div class="panel prompt-result">
+        <h3>Generated Product Photography Prompt</h3>
+        <textarea id="productPromptText" rows="16" readonly></textarea>
+        <button class="generate-btn" id="copyProductPrompt">
+          Copy Prompt
+        </button>
+      </div>
+    `;
+
+    document.getElementById("productPromptText").value = prompt.trim();
+
+    document.getElementById("copyProductPrompt").addEventListener("click", async function () {
+      const text = document.getElementById("productPromptText").value;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        this.textContent = "Copied!";
+      } catch (error) {
+        document.getElementById("productPromptText").select();
+        document.execCommand("copy");
+        this.textContent = "Copied!";
+      }
+    });
+
+    productMessage.textContent = "Your product photography prompt is ready!";
+  });
+});
