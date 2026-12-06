@@ -332,20 +332,21 @@ while preserving the original product identity and appearance.
   
 
 });
-  // THEME SWITCHER
-  const themeSelector = document.getElementById("themeSelector");
+// UGC CREATOR THEME SWITCHER
+const themeSelector = document.getElementById("themeSelector");
+const ugcSection = document.getElementById("ugc");
 
-  if (themeSelector) {
-    const savedTheme = localStorage.getItem("affiliateStudioTheme") || "purple";
+if (themeSelector && ugcSection) {
+  const savedTheme =
+    localStorage.getItem("ugcStudioTheme") || "purple";
 
-    document.body.setAttribute("data-theme", savedTheme);
-    themeSelector.value = savedTheme;
+  ugcSection.setAttribute("data-theme", savedTheme);
+  themeSelector.value = savedTheme;
 
-    themeSelector.addEventListener("change", function () {
-      const selectedTheme = this.value;
+  themeSelector.addEventListener("change", function () {
+    const selectedTheme = this.value;
 
-      document.body.setAttribute("data-theme", selectedTheme);
-      localStorage.setItem("affiliateStudioTheme", selectedTheme);
-    });
-  }
-  
+    ugcSection.setAttribute("data-theme", selectedTheme);
+    localStorage.setItem("ugcStudioTheme", selectedTheme);
+  });
+}
